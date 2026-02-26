@@ -1,12 +1,74 @@
-.header{
-    padding: 16px 24 px;
-    background: #1f2937;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+/* components/Header.module.css */
+
+.header {
+  background: #1e2635;
+  color: #fff;
+  padding: 10px 16px;
 }
 
-.title{margin:0;}
-.nav{display: flex;gap: 12px;}
-.link{color: #fff; text-decoration: none; font-weight: 500;}
+.title {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.link {
+  color: #f5f0e6;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.link:hover,
+.link:focus {
+  background: rgba(255,255,255,0.08);
+}
+
+.dropdownGroup {
+  position: relative;
+  display: inline-block;
+}
+
+/* Menu : caché par défaut */
+.dropdown {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  min-width: 180px;
+  margin: 6px 0 0;
+  padding: 6px 0;
+  list-style: none;
+  background: #ffffff;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 140ms ease, transform 140ms ease;
+  z-index: 1000;
+}
+
+/* Visible uniquement quand .open est présent */
+.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.dropdownItem {
+  display: block;
+  padding: 10px 14px;
+  color: #222;
+  text-decoration: none;
+}
+.dropdownItem:hover,
+.dropdownItem:focus {
+  background: #f5f5f5;
+}
